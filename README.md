@@ -54,22 +54,4 @@ python lab2_2_night_market.py
 
 ---
 
-## 📊 我的成績
-
-| 項目 | 結果 |
-|---|---|
-| 難度 | 【待填】 |
-| 結局 | 【待填】 |
-| 最終現金 | 【待填】 |
-| 口碑 | 【待填】 |
-| 累計市占率 | 【待填】 |
-| 部落客給的稱號 | 【待填】 |
-
----
-
-## 👤 作者
-
-- 【姓名】（【學號】）
-- 課程：Introduction to AI（1151iai），NLP First-experience Lab，Homework 5 Lab 2.2
-
 本專案以課程提供的 [nlp_lab](https://github.com/antunghsu/nlp_lab) 為基礎開發，原專案由 Li Peng-Hsuan 與 Lai Hong-Sheng 設計，採用 GNU GPL-3.0 授權。
