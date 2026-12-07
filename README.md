@@ -6,7 +6,6 @@
 每晚用一句話寫下經營策略，LLM 把它轉成經濟模型的參數，Python 模擬整晚每一位路人的選擇，
 再由 LLM 寫顧客評論、扮演對手、幫你看帳，最後寫一篇美食部落客專欄回顧你的七夜創業。
 
-![盈利曲線](night_market_game/lab2_2_output/profit_curve_1.svg)
 
 ---
 
