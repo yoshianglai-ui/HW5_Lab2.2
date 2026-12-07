@@ -1339,10 +1339,15 @@ class Game:
         price = to_num(rv.get("price"), r["price"])
         step = self.diff["rival_max_step"]
         lo, hi = b["rival_price_ratio"]
-        new_price = clamp(price, r["price"] * (1 - step), r["price"] * (1 + step))
-        new_price = clamp(new_price, r["ref_price"] * lo, r["ref_price"] * hi)
+        step_price = clamp(price, r["price"] * (1 - step), r["price"] * (1 + step))
+        new_price = clamp(step_price, r["ref_price"] * lo, r["ref_price"] * hi)
         if abs(new_price - price) > 0.5:
-            self.note(f"對手想把價格改成 {price:.0f} 元，超出一晚可調整的幅度，改為 {new_price:.0f} 元")
+            reasons = []
+            if abs(step_price - price) > 0.5:
+                reasons.append(f"一晚最多只能調整 {step:.0%}")
+            if abs(new_price - step_price) > 0.5:
+                reasons.append(f"價格必須在行情 {r['ref_price']} 元的 {lo:.0%}～{hi:.0%} 之間")
+            self.note(f"對手想把價格改成 {price:.0f} 元，但{'，且'.join(reasons)}，改為 {new_price:.0f} 元")
         old_price = r["price"]
         r["price"] = int(round(new_price))
         r["promo"] = rv.get("promo") is True

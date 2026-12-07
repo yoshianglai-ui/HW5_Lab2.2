@@ -2,6 +2,6 @@
     "model": "gpt-5-nano",
     "mock": false,
     "static_dir": ["corpora", "night_market"],
-    "state_dir": ["lab2_2_output", "state"],
-    "output_dir": ["lab2_2_output"]
+    "state_dir": ["..", "lab2_2_output", "state"],
+    "output_dir": ["..", "lab2_2_output"]
 }

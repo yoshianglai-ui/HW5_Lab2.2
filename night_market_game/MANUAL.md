@@ -8,16 +8,19 @@
 ## 1. 資料夾內容
 
 ```
-night_market_game/
-├── MANUAL.md                  本手冊
-├── lab2_2_night_market.py     遊戲程式
-├── lab2_2_config.json         設定檔（模型名稱、是否使用離線測試模式、資料夾位置）
-├── requirements.txt           需要的 Python 套件
-├── corpora/night_market/      遊戲資料
-│   ├── world.json             經濟參數：客群、天氣、成本、難度、勝利條件
-│   ├── prompt/                每個 LLM 任務的 prompt
-│   └── user_prompt/           開場文字、經營手冊
-└── lab2_2_output/             玩過以後自動產生（見第 7 節）
+HW5_Lab2.2/
+├── README.md
+├── night_market_game/             遊戲資料夾
+│   ├── MANUAL.md                  本手冊
+│   ├── lab2_2_night_market.py     遊戲程式
+│   ├── lab2_2_config.json         設定檔（模型名稱、是否使用離線測試模式、資料夾位置）
+│   ├── requirements.txt           需要的 Python 套件
+│   └── corpora/night_market/      遊戲資料
+│       ├── world.json             經濟參數：客群、天氣、成本、難度、勝利條件
+│       ├── prompt/                每個 LLM 任務的 prompt
+│       └── user_prompt/           開場文字、經營手冊
+├── lab2_2_output/                 遊戲輸出，和遊戲資料夾放在同一層（見第 7 節）
+└── report/                        報告
 ```
 
 ---
@@ -144,7 +147,7 @@ python lab2_2_night_market.py
 
 ## 7. 遊戲結束後的輸出資料
 
-遊戲結束後，`lab2_2_output/` 資料夾會有以下檔案（N 是存檔欄位編號）：
+遊戲的輸出會寫到**遊戲資料夾外面**的 `lab2_2_output/`，也就是和 `night_market_game/` 同一層的資料夾（位置由 `lab2_2_config.json` 的 `state_dir` 和 `output_dir` 設定）。遊戲結束後，裡面會有以下檔案（N 是存檔欄位編號）：
 
 | 檔案 | 內容 | 怎麼打開 |
 |---|---|---|
@@ -153,6 +156,8 @@ python lab2_2_night_market.py
 | `profit_curve_N.svg` | 盈利曲線圖：每晚淨利、現金累積（含目標線）、市占率 | 瀏覽器 |
 | `state/save_N.json` | 最終遊戲狀態（完整資料） | 文字編輯器 |
 | `llm_trace_N.jsonl` | 每一次呼叫 LLM 的 prompt 和原始輸出 | 文字編輯器 |
+
+> 本 repo 的 `lab2_2_output/` 已經放了一局完整的遊玩紀錄（挑戰級，存檔欄位 1）。想再玩的話，請選存檔欄位 2～4，以免覆蓋這份紀錄。
 
 ---
 
@@ -167,5 +172,5 @@ python lab2_2_night_market.py
 | 輸入策略後出現「⚠ 系統沒有拿到 LLM 的有效回覆」 | 冒號後面會寫原因：「API 呼叫失敗」代表金鑰、網路或額度有問題；「回覆是空的」或「不是正確的 JSON 格式」通常再輸入一次就會成功。詳細內容記錄在 `llm_trace_N.jsonl` |
 | 阿財說「今晚的帳我看過了，數字都在上面」 | LLM 沒有回應，遊戲用預設內容繼續；請檢查 API |
 | Mac 出現 `Operation not permitted` | 到「系統設定 → 隱私權與安全性 → 檔案與資料夾」允許終端機存取，再重開終端機 |
-| 想重新開始 | 開新遊戲時選另一個空白存檔欄位，或刪除 `lab2_2_output` 資料夾 |
+| 想重新開始 | 開新遊戲時選另一個空白存檔欄位。存檔欄位 1 是已繳交的遊玩紀錄，請不要覆蓋，也不要刪除 `lab2_2_output` 資料夾 |
 | 想調整難度 | 修改 `corpora/night_market/world.json` 的 `goal`（勝利目標）等參數 |
